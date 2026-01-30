@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg18-trixie
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: zapautobot
+    volumes:
+      - ./data/postgres_data:/var/lib/postgresql/18/docker
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
